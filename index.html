@@ -5,9 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Limitless7.5 studio créatif</title>
 <meta name="claude:search" content="Site vitrine animé d'un studio créatif digital qui réalise des vidéos promo, des reels et stories, des voix off, des logos et flyers, et des mini-sites. Fond nuit bleu-vert avec étoiles, cartes en verre dépoli, cerveau-constellation lumineux, deux vidéos de démonstration à regarder et effets au survol et au défilement. On y parcourt les services et la méthode, puis on prépare une demande de devis gratuit.">
+<meta name="description" content="Limitless7.5, studio créatif digital : vidéos promo animées, reels TikTok et stories, voix off et spots audio, logos et flyers, mini-sites vitrines. Devis gratuit.">
+<link rel="canonical" href="https://limitles.fr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://limitles.fr/">
+<meta property="og:title" content="Limitless7.5 · Studio créatif digital">
+<meta property="og:description" content="Vidéos promo, reels, voix off, visuels et mini-sites. Devis gratuit.">
+<meta property="og:image" content="https://limitles.fr/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#03080b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:dark;--bg:#03080b;--ink:#e6f7f8;--mist:#b9d3d6;--fog:#8aa6aa;--acc:#62e6e6;--acc2:#2fb7c2;--line:rgba(150,232,238,.12);--glass:rgba(150,232,238,.035);--glass2:rgba(150,232,238,.07);--hd:linear-gradient(180deg,#f4fefe 15%,#8fd6e0 100%);--sh:inset 0 1px 1px rgba(214,248,250,.2),inset 0 24px 48px rgba(150,232,238,.05),0 24px 40px rgba(0,0,0,.55);--ff:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--fd:'Space Grotesk','Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;--fs:'Great Vibes','Brush Script MT',cursive}
@@ -132,9 +148,9 @@ h1 span{display:inline-block;opacity:0;transform:translateY(.25em) rotate(-4deg)
 
 /* reveal */
 .js .rv{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
-.js .rv:not(.in){opacity:.15;transform:translateY(40px) scale(.97)}
+.js .rv:not(.in){transform:translateY(40px) scale(.97)}
 .js .split .wd{display:inline-block;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s;transition-delay:calc(var(--i) * 60ms)}
-.js .split:not(.in) .wd{opacity:.1;transform:translateY(.5em) rotate(3deg)}
+.js .split:not(.in) .wd{transform:translateY(.5em) rotate(3deg)}
 .split{background:none}.split .wd{background:var(--hd);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* services */
@@ -373,7 +389,7 @@ footer .logo{font-size:34px}
    <div class="cap"><i></i><i></i></div>
   </div></div>
   <div class="fc f2"><div class="vid">
-   <div class="scene"><video id="hv" src="videos/maison-sauge.mp4" poster="videos/maison-sauge.jpg" muted playsinline autoplay preload="auto"></video><span class="tag" id="htag">Démo · Maison Sauge</span></div>
+   <div class="scene"><video id="hv" src="videos/maison-sauge.mp4" poster="videos/maison-sauge.jpg" muted playsinline autoplay preload="metadata"></video><span class="tag" id="htag">Démo · Maison Sauge</span></div>
    <div class="ctl"><span class="pb"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="tl"><b id="hbar"></b></span><span id="htime">0:00 / 0:28</span></div>
   </div></div>
   <div class="fc f3"><div class="aud">
@@ -388,7 +404,7 @@ footer .logo{font-size:34px}
  <div class="w">
   <p class="eb rv">Services</p>
   <h2 class="split rv">Ce que je crée pour vous</h2>
-  <p class="lead rv">Cinq façons de rendre votre activité visible, mémorable et prête à partager. Survolez une carte pour la voir s'animer.</p>
+  <p class="lead rv">Cinq façons de rendre votre activité visible, mémorable et prête à partager. Chaque carte s'anime pour vous montrer le résultat.</p>
   <div class="grid" id="svc"></div>
  </div>
 </section>
@@ -397,7 +413,7 @@ footer .logo{font-size:34px}
  <div class="w">
   <p class="eb rv">Démos</p>
   <h2 class="split rv">Des vidéos promo en situation</h2>
-  <p class="lead rv">Deux démos de 28 secondes, pour un restaurant et pour un salon de coiffure. Survolez pour un aperçu, cliquez pour regarder avec le son.</p>
+  <p class="lead rv">Deux projets de démonstration de 28 secondes, imaginés pour un restaurant et pour un salon de coiffure. Appuyez sur ▶ pour les regarder avec le son.</p>
   <div class="dm" id="dm"></div>
  </div>
 </section>
@@ -513,7 +529,7 @@ const D=[
  {f:'maison-sauge',t:'Maison Sauge',k:'Restaurant',g:['Motion design','Illustrations','Format 16:9']},
  {f:'atelier-nova',t:'Atelier Nova',k:'Salon de coiffure',g:['Motion design','Illustrations','Format 16:9']}
 ];
-$('#dm').innerHTML=D.map((d,n)=>`<div class="rv" style="--d:${n*120}ms"><figure class="dv"><div class="fr"><video src="videos/${d.f}.mp4" poster="videos/${d.f}.jpg" preload="metadata" playsinline muted></video><button class="play" type="button" aria-label="Regarder la démo ${d.t} avec le son"><svg width="26" height="26" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.8v8.4l7-4.2z" fill="currentColor"/></svg></button><span class="pr"><b></b></span></div><figcaption><strong>${d.t}</strong><span>${d.k} · 28 s</span><ul class="tags">${d.g.map(x=>`<li>${x}</li>`).join('')}</ul></figcaption></figure></div>`).join('');
+$('#dm').innerHTML=D.map((d,n)=>`<div class="rv" style="--d:${n*120}ms"><figure class="dv"><div class="fr"><video src="videos/${d.f}.mp4" poster="videos/${d.f}.jpg" preload="none" playsinline muted></video><button class="play" type="button" aria-label="Regarder la démo ${d.t} avec le son"><svg width="26" height="26" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.8v8.4l7-4.2z" fill="currentColor"/></svg></button><span class="pr"><b></b></span></div><figcaption><strong>${d.t}</strong><span>Démo · ${d.k} · 28 s</span><ul class="tags">${d.g.map(x=>`<li>${x}</li>`).join('')}</ul></figcaption></figure></div>`).join('');
 const fmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 const hv=$('#hv'),hbar=$('#hbar'),htime=$('#htime'),htag=$('#htag');let hi=0;
 hv.addEventListener('timeupdate',()=>{const d=hv.duration||28;hbar.style.setProperty('--t',(hv.currentTime/d).toFixed(3));htime.textContent=fmt(hv.currentTime)+' / '+fmt(d)});
