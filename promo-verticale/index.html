@@ -1,0 +1,343 @@
+<!doctype html>
+<html
+  lang="fr"
+  data-composition-variables='[
+  {"id":"hookA","type":"string","label":"Accroche 1","default":"Faites"},
+  {"id":"hookB","type":"string","label":"Accroche 2 (mot fort)","default":"briller"},
+  {"id":"hookC","type":"string","label":"Accroche 3","default":"votre activité."},
+  {"id":"promoA","type":"string","label":"Service 1, ligne 1","default":"Vidéos promo"},
+  {"id":"promoB","type":"string","label":"Service 1, ligne 2","default":"animées"},
+  {"id":"reelA","type":"string","label":"Service 2, ligne 1","default":"Reels, TikTok"},
+  {"id":"reelB","type":"string","label":"Service 2, ligne 2","default":"& Stories"},
+  {"id":"voixA","type":"string","label":"Service 3, ligne 1","default":"Voix off"},
+  {"id":"voixB","type":"string","label":"Service 3, ligne 2","default":"& spots audio"},
+  {"id":"logoA","type":"string","label":"Service 4, ligne 1","default":"Logos, flyers"},
+  {"id":"logoB","type":"string","label":"Service 4, ligne 2","default":"& visuels"},
+  {"id":"siteA","type":"string","label":"Service 5, ligne 1","default":"Mini-sites"},
+  {"id":"siteB","type":"string","label":"Service 5, ligne 2","default":"vitrines"},
+  {"id":"tagline","type":"string","label":"Signature","default":"Studio créatif digital"},
+  {"id":"url","type":"string","label":"Adresse du site","default":"limitles.fr"},
+  {"id":"cta","type":"string","label":"Bouton","default":"Devis gratuit"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Great Vibes"; src: url("assets/fonts/great-vibes.woff2") format("woff2"); }
+      @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/space-grotesk-500.woff2") format("woff2"); }
+      :root { --bg: #03080b; --ink: #e6f7f8; --mist: #b9d3d6; --acc: #62e6e6; --acc2: #2fb7c2; --hd: linear-gradient(180deg, #f4fefe 15%, #8fd6e0 100%); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Space Grotesk", sans-serif; font-weight: 500; color: var(--ink); }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #ground { background: var(--bg); z-index: 0; }
+      .orb { position: absolute; border-radius: 50%; }
+      #orbA { width: 1300px; height: 1300px; left: -110px; top: 330px; background: radial-gradient(circle, rgba(47,183,194,.30), transparent 66%); }
+      #orbSauge { width: 1500px; height: 1300px; left: -210px; top: 250px; background: radial-gradient(circle, rgba(120,150,70,.42), transparent 66%); opacity: 0; }
+      #orbNova { width: 1500px; height: 1300px; left: -210px; top: 300px; background: radial-gradient(circle, rgba(140,70,170,.46), transparent 66%); opacity: 0; }
+      #grid { background-image: linear-gradient(rgba(150,232,238,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(150,232,238,.12) 1px, transparent 1px); background-size: 120px 120px; background-position: center 0; -webkit-mask: radial-gradient(ellipse 75% 60% at 50% 45%, #000 20%, transparent 78%); mask: radial-gradient(ellipse 75% 60% at 50% 45%, #000 20%, transparent 78%); }
+      #sky { z-index: 1; }
+      #lens { z-index: 2; background: #041a20; }
+      #line { z-index: 3; }
+      #horizon { position: absolute; left: -960px; top: 1610px; width: 3000px; height: 3000px; border-radius: 50%; background: linear-gradient(180deg, #06222a 0%, #03080b 9%); box-shadow: 0 -2px 0 rgba(150,240,240,.55), 0 -10px 50px rgba(98,230,230,.35), 0 -40px 160px rgba(47,183,194,.28); }
+      .land { position: absolute; left: 60px; top: 560px; width: 960px; height: 540px; }
+      .land video { position: absolute; left: 0; top: 0; width: 960px; height: 540px; object-fit: cover; }
+      #reelUi { position: absolute; left: 304px; top: 560px; width: 472px; height: 840px; padding: 26px 24px; opacity: 0; background: linear-gradient(180deg, rgba(3,8,11,.8), transparent 26%, transparent 56%, rgba(3,8,11,.9) 88%); }
+      #reelUi .sb { display: flex; gap: 8px; }
+      #reelUi .sb i { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.32); overflow: hidden; }
+      #reelUi .sb b { display: block; width: 100%; height: 100%; background: #fff; transform-origin: 0 50%; }
+      #reelUi .av { display: flex; align-items: center; gap: 14px; margin-top: 22px; font: 500 30px "Space Grotesk"; color: #fff; }
+      #reelUi .av u { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #bff, #2fb7c2); }
+      #reelUi .big { position: absolute; left: 26px; bottom: 40px; font: 500 54px/1.06 "Space Grotesk"; color: #fff; }
+      #reelUi .big em { font-style: normal; color: var(--acc); }
+      #siteBox { position: absolute; left: 130px; top: 560px; width: 820px; height: 860px; overflow: hidden; background: #03080b; opacity: 0; }
+      #siteBar { position: absolute; z-index: 3; left: 0; top: 0; width: 820px; height: 84px; background: #0a1b21; }
+      #siteBar i { position: absolute; top: 33px; width: 18px; height: 18px; border-radius: 50%; background: rgba(150,232,238,.35); }
+      #siteBar span { position: absolute; left: 180px; top: 15px; width: 460px; height: 54px; border-radius: 27px; background: rgba(150,232,238,.09); text-align: center; font: 500 32px/54px "Space Grotesk"; color: var(--ink); }
+      #siteNav { position: absolute; z-index: 2; left: 0; top: 84px; width: 820px; height: 137px; }
+      #sitePage { position: absolute; left: 0; top: 84px; width: 820px; height: 4386px; }
+      .t { position: absolute; z-index: 5; left: 0; width: 1080px; text-align: center; }
+      .t .ln { display: block; width: fit-content; margin: 0 auto; padding: 0 .12em .12em; background: var(--hd); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -.02em; }
+      .title { top: 308px; }
+      .title .ln { font-size: 98px; line-height: 1.02; }
+      .title .ln + .ln { margin-top: -6px; }
+      #hook { top: 312px; }
+      #hook .s { font-size: 100px; line-height: 1; }
+      #hookBox { position: relative; width: 760px; height: 216px; margin: 0 auto; font-size: 218px; line-height: 200px; letter-spacing: -.05em; }
+      #hookBox span { position: absolute; left: 0; width: 760px; top: 0; height: 250px; text-align: center; }
+      #hookDim { color: #4a9aa3; }
+      #hookLit { color: #f4fefe; text-shadow: 0 0 50px rgba(98,230,230,.75), 0 0 14px rgba(98,230,230,.6); }
+      .tag { position: absolute; z-index: 5; left: 0; width: 1080px; top: 1134px; text-align: center; font: 400 30px "JetBrains Mono", monospace; color: var(--acc); letter-spacing: .04em; }
+      #swatches { position: absolute; z-index: 5; left: 270px; top: 1130px; width: 540px; height: 114px; }
+      #swatches i { position: absolute; top: 0; width: 108px; height: 108px; border-radius: 24px; }
+      #word { top: 640px; }
+      #word .ln { font: 400 180px/1.2 "Great Vibes"; letter-spacing: 0; padding: 0 .22em .1em; }
+      #tagline { top: 905px; font: 400 34px "JetBrains Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); }
+      #url { top: 985px; }
+      #url .ln { font-size: 112px; line-height: 1.1; }
+      #cta { top: 1150px; }
+      #ctaBtn { display: inline-block; padding: 0 52px; height: 92px; border-radius: 46px; font: 700 32px/92px "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #02262a; background: linear-gradient(180deg, #a6f6f4, #3fcad3); box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 10px 60px rgba(98,230,230,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="ground" class="full" data-layout-ignore>
+        <div id="orbA" class="orb"></div>
+        <div id="orbSauge" class="orb"></div>
+        <div id="orbNova" class="orb"></div>
+        <div id="grid" class="full"></div>
+        <div id="horizon"></div>
+      </div>
+      <canvas id="sky" class="full" width="1080" height="1920" data-layout-ignore></canvas>
+
+      <!-- Tout ce qui est « dans » la ligne lumineuse -->
+      <div id="lens" class="full" data-layout-allow-overflow data-layout-allow-occlusion>
+        <div id="cam" class="land">
+          <video id="vSauge" class="clip" src="assets/sauge-logo.mp4" data-start="2" data-duration="1.5" data-track-index="1" muted playsinline></video>
+          <video id="vNova" class="clip" src="assets/nova-coupe.mp4" data-start="3.5" data-duration="2" data-track-index="1" muted playsinline></video>
+          <video id="vBarbier" class="clip" src="assets/nova-barbier.mp4" data-start="5.5" data-duration="0.75" data-track-index="1" muted playsinline></video>
+          <video id="vMarmite" class="clip" src="assets/sauge-marmite.mp4" data-start="6.25" data-duration="1.25" data-track-index="1" muted playsinline></video>
+        </div>
+        <div id="reelUi">
+          <div class="sb"><i><b id="sb1"></b></i><i><b id="sb2"></b></i><i><b id="sb3"></b></i></div>
+          <div class="av"><u></u>limitless7.5</div>
+          <div class="big">Votre offre<br /><em>en 9:16</em></div>
+        </div>
+        <div id="siteBox">
+          <img id="sitePage" src="assets/site.png" alt="" />
+          <img id="siteNav" src="assets/site-nav.png" alt="" />
+          <div id="siteBar"><i style="left:28px"></i><i style="left:58px"></i><i style="left:88px"></i><span>limitles.fr</span></div>
+        </div>
+      </div>
+
+      <canvas id="line" class="full" width="1080" height="1920" data-layout-ignore></canvas>
+
+      <div id="hook" class="t clip" data-start="0" data-duration="2.3" data-track-index="2">
+        <div id="hookIn">
+          <span class="ln s" data-var-text="hookA">Faites</span>
+          <div id="hookBox" data-layout-allow-overlap data-layout-allow-overflow><span id="hookDim" data-layout-allow-overlap data-var-text="hookB">briller</span><span id="hookLit" data-layout-allow-overlap data-var-text="hookB">briller</span></div>
+          <span class="ln s" data-var-text="hookC">votre activité.</span>
+        </div>
+      </div>
+
+      <div id="tPromo" class="t title clip" data-start="2.15" data-duration="2.55" data-track-index="2"><div id="iPromo"><span class="ln" data-var-text="promoA">Vidéos promo</span><span class="ln" data-var-text="promoB">animées</span></div></div>
+      <div id="gSauge" class="tag clip" data-start="2.35" data-duration="1.15" data-track-index="3">Démo · Maison Sauge</div>
+      <div id="gNova" class="tag clip" data-start="3.5" data-duration="1.1" data-track-index="3">Démo · Atelier Nova</div>
+      <div id="tReel" class="t title clip" data-start="4.7" data-duration="2.45" data-track-index="2"><div id="iReel"><span class="ln" data-var-text="reelA">Reels, TikTok</span><span class="ln" data-var-text="reelB">&amp; Stories</span></div></div>
+      <div id="tVoix" class="t title clip" data-start="7.15" data-duration="1.5" data-track-index="2"><div id="iVoix"><span class="ln" data-var-text="voixA">Voix off</span><span class="ln" data-var-text="voixB">&amp; spots audio</span></div></div>
+      <div id="tLogo" class="t title clip" data-start="8.65" data-duration="1.5" data-track-index="2"><div id="iLogo"><span class="ln" data-var-text="logoA">Logos, flyers</span><span class="ln" data-var-text="logoB">&amp; visuels</span></div></div>
+      <div id="swatches" class="clip" data-start="8.9" data-duration="1.3" data-track-index="3">
+        <i style="left:0;background:#62e6e6"></i><i style="left:144px;background:#2fb7c2"></i><i style="left:288px;background:#e6f7f8"></i><i style="left:432px;background:#0c3b42;box-shadow:inset 0 0 0 2px rgba(150,232,238,.3)"></i>
+      </div>
+      <div id="tSite" class="t title clip" data-start="10.15" data-duration="2.05" data-track-index="2"><div id="iSite"><span class="ln" data-var-text="siteA">Mini-sites</span><span class="ln" data-var-text="siteB">vitrines</span></div></div>
+
+      <div id="word" class="t clip" data-start="12.4" data-duration="2.6" data-track-index="2"><div id="iWord"><span class="ln">Limitless7.5</span></div></div>
+      <div id="tagline" class="t clip" data-start="12.7" data-duration="2.3" data-track-index="3"><span id="iTag" data-var-text="tagline">Studio créatif digital</span></div>
+      <div id="url" class="t clip" data-start="12.7" data-duration="2.3" data-track-index="4"><div id="iUrl"><span class="ln" data-var-text="url">limitles.fr</span></div></div>
+      <div id="cta" class="t clip" data-start="12.85" data-duration="2.15" data-track-index="5"><span id="ctaBtn" data-var-text="cta">Devis gratuit</span></div>
+
+      <!-- Son : vraie voix off de la démo Atelier Nova + effets -->
+      <audio id="aVoix" src="assets/voix-nova.wav" data-start="7.4" data-duration="1.15" data-track-index="6" data-volume="1"></audio>
+      <audio id="sW1" src="assets/sfx/whoosh.mp3" data-start="2.05" data-duration="0.57" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="sW2" src="assets/sfx/whoosh.mp3" data-start="4.55" data-duration="0.45" data-track-index="7" data-volume="0.4" data-playback-rate="1.25"></audio>
+      <audio id="sW3" src="assets/sfx/whoosh.mp3" data-start="9.98" data-duration="0.7" data-track-index="7" data-volume="0.4" data-playback-rate="0.8"></audio>
+      <audio id="sC1" src="assets/sfx/click-soft.mp3" data-start="8.95" data-duration="0.14" data-track-index="7" data-volume="0.7"></audio>
+      <audio id="sC2" src="assets/sfx/click-soft.mp3" data-start="9.1" data-duration="0.14" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="sC3" src="assets/sfx/click-soft.mp3" data-start="9.25" data-duration="0.14" data-track-index="7" data-volume="0.7"></audio>
+      <audio id="sC4" src="assets/sfx/click-soft.mp3" data-start="9.4" data-duration="0.3" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="sRise" src="assets/sfx/riser.mp3" data-start="11.1" data-duration="1.4" data-media-start="1.65" data-fade-out="0.12" data-track-index="8" data-volume="0.3"></audio>
+      <audio id="sHit" src="assets/sfx/impact-bass-2.mp3" data-start="12.45" data-duration="1.3" data-fade-out="0.95" data-track-index="7" data-volume="0.2"></audio>
+    </div>
+
+    <script>
+      const N = 960, W = 1080, H = 1920;
+      const $ = (id) => document.getElementById(id);
+      const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+      const io = (v) => (v < 0.5 ? 8 * v * v * v * v : 1 - Math.pow(-2 * v + 2, 4) / 2);
+      const out = (v) => 1 - Math.pow(1 - v, 4);
+      const seg = (t, a, d) => clamp((t - a) / d);
+
+      // ---- formes : N points partant du haut-centre, sens anti-horaire ----
+      const NS = "http://www.w3.org/2000/svg";
+      function sample(d, n) {
+        const p = document.createElementNS(NS, "path"); p.setAttribute("d", d);
+        const L = p.getTotalLength(), a = [];
+        for (let i = 0; i < n; i++) { const q = p.getPointAtLength((L * i) / n); a.push([q.x, q.y]); }
+        return a;
+      }
+      const rrect = (cx, cy, w, h, r) => { const l = cx - w / 2, R = cx + w / 2, t = cy - h / 2, b = cy + h / 2;
+        return sample(`M${cx} ${t}H${l + r}Q${l} ${t} ${l} ${t + r}V${b - r}Q${l} ${b} ${l + r} ${b}H${R - r}Q${R} ${b} ${R} ${b - r}V${t + r}Q${R} ${t} ${R - r} ${t}Z`, N); };
+      const HEMI = "M100 24C88 12 62 12 52 26 36 24 22 38 24 54 10 62 10 84 22 94 16 110 30 126 48 124 56 136 78 138 90 130 95 134 100 132 100 128";
+      const hemi = sample(HEMI, N / 2);
+      const brainBase = hemi.concat(hemi.slice().reverse().map(([x, y]) => [200 - x, y]));
+      const place = (a, cx, cy, s, ox, oy) => a.map(([x, y]) => [cx + (x - ox) * s, cy + (y - oy) * s]);
+      const INF = "M70 20C60 8 40 8 40 20s20 12 30 0 30-12 30 0-20 12-30 0";
+      const HOOK = { cx: 540, cy: 1030, s: 3.35 }, END = { cx: 540, cy: 470, s: 2.05 }, LOGO = { cx: 540, cy: 860, s: 11.2 };
+      const S = {
+        hook: place(brainBase, HOOK.cx, HOOK.cy, HOOK.s, 100, 76),
+        land: rrect(540, 830, 960, 540, 34),
+        reel: rrect(540, 980, 472, 840, 52),
+        inf: place(sample(INF, N), LOGO.cx, LOGO.cy, LOGO.s, 70, 20),
+        site: rrect(540, 990, 820, 860, 34),
+        end: place(brainBase, END.cx, END.cy, END.s, 100, 76),
+      };
+      // enveloppe réelle de la voix off (pas de 20 ms), jouée à 7,4 s
+      const ENV = [0.02,0.12,0.16,0.25,0.25,0.27,0.29,0.32,0.3,0.31,0.26,0.27,0.63,0.96,0.96,0.85,0.4,0.26,0.26,0.29,0.29,0.84,0.81,0.81,0.68,0.53,0.5,0.53,0.48,0.75,0.9,0.84,0.91,0.72,0.86,0.82,1,0.86,0.79,0.78,0.66,0.45,0.33,0.21,0.25,0.78,0.9,0.69,0.52,0.3,0.26,0.14,0.14,0.14,0.07,0.05,0.03];
+      const env = (t) => { const f = (t - 7.4) / 0.02; if (f < 0 || f >= ENV.length - 1) return 0.03; const i = Math.floor(f); return ENV[i] + (ENV[i + 1] - ENV[i]) * (f - i); };
+      const waveY = (x, t, k) => { const d = Math.abs(x - 540);
+        const e = 0.06 + env(t - d / 3200);
+        return 900 + 330 * k * e * Math.pow(Math.cos((d / 640) * Math.PI / 2), 0.8) * Math.sin(x * 0.105 + t * 9) * (0.72 + 0.28 * Math.sin(x * 0.031 - t * 7)); };
+      const wave = (t, k) => { const a = new Array(N);
+        for (let i = 0; i < N; i++) { const u = i / N;
+          const x = u < 0.25 ? 540 - 2400 * u : u < 0.75 ? -60 + 2400 * (u - 0.25) : 1140 - 2400 * (u - 0.75);
+          a[i] = [x, waveY(x, t, k)]; }
+        return a; };
+
+      const MORPH = [ [2.0, 0.55, "hook", "land"], [4.5, 0.55, "land", "reel"], [7.0, 0.5, "reel", "wave"], [8.5, 0.55, "wave", "inf"], [10.0, 0.55, "inf", "site"], [12.0, 0.6, "site", "end"] ];
+      const shape = (k, t) => (k === "wave" ? wave(t, 1) : S[k]);
+      const LAG = 0.35; // le haut part d'abord, la ligne coule vers le bas
+      function pointsAt(t) {
+        let cur = "hook";
+        for (const [a, d, from, to] of MORPH) {
+          if (t < a) break;
+          if (t < a + d) {
+            const p = (t - a) / d, A = shape(from, t), B = shape(to, t), r = new Array(N);
+            for (let i = 0; i < N; i++) { const u = 1 - Math.abs((2 * i) / N - 1), q = io(clamp(p * (1 + LAG) - LAG * u)); r[i] = [A[i][0] + (B[i][0] - A[i][0]) * q, A[i][1] + (B[i][1] - A[i][1]) * q]; }
+            return r;
+          }
+          cur = to;
+        }
+        return shape(cur, t);
+      }
+
+      // ---- ciel étoilé (graine fixe) ----
+      let seed = 75; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      const stars = Array.from({ length: 190 }, () => ({ x: rnd() * W, y: rnd() * H, r: rnd() * 1.9 + 0.5, z: rnd() * 26 + 6, ph: rnd() * 6.28, sp: rnd() * 1.6 + 0.6 }));
+      const sky = $("sky").getContext("2d"), g = $("line").getContext("2d"), lens = $("lens");
+      function drawSky(t) {
+        sky.clearRect(0, 0, W, H);
+        for (const s of stars) { let y = (s.y - t * s.z) % H; if (y < 0) y += H; if (y > 1600 + ((s.x - 540) ** 2) / 3000) continue; const a = 0.25 + 0.6 * Math.abs(Math.sin(t * s.sp + s.ph));
+          sky.globalAlpha = a; sky.fillStyle = s.r > 1.9 ? "#bff7f7" : "#e6fbfb"; sky.beginPath(); sky.arc(s.x, y, s.r, 0, 6.283); sky.fill(); }
+        sky.globalAlpha = 1;
+      }
+
+      // ---- cerveau : circonvolutions + constellation (dessin du site) ----
+      const GY = ["M52 26C58 36 70 38 78 32","M24 54C36 52 44 60 42 70","M40 44C50 46 56 54 66 50 74 46 82 52 86 60","M22 94C32 88 42 92 46 100","M48 124C52 112 62 106 74 110","M56 80C64 72 78 74 80 86 82 96 92 98 96 92","M30 76C38 74 44 80 52 78"].map((d) => sample(d, 40));
+      const MID = [sample("M100 26C97 50 103 80 100 126", 40), sample("M95 131C97 140 101 146 108 150", 30)];
+      const GYALL = GY.concat(GY.map((p) => p.map(([x, y]) => [200 - x, y])), MID);
+      const NET = ["M60 40L78 58 100 70 120 46 140 64 160 44","M44 66L66 88 100 70 118 90 150 96","M40 104L66 88 84 112 118 90 132 114"].map((d) => sample(d, 90));
+      const NODES = [[60,40],[78,58],[44,66],[66,88],[40,104],[84,112],[100,70],[120,46],[140,64],[118,90],[150,96],[132,114],[160,44]];
+      const poly = (pts, m, a = 0, b = 1) => { g.beginPath(); const i0 = Math.floor(a * (pts.length - 1)), i1 = Math.floor(b * (pts.length - 1)); for (let i = i0; i <= i1; i++) { const p = pts[i], x = m.cx + (p[0] - 100) * m.s, y = m.cy + (p[1] - 76) * m.s; i === i0 ? g.moveTo(x, y) : g.lineTo(x, y); } };
+      function drawBrain(t, m, draw, alpha) {
+        if (alpha <= 0 || draw <= 0) return;
+        g.save(); g.globalAlpha = alpha; g.lineCap = "round"; g.lineJoin = "round";
+        g.shadowColor = "#62e6e6"; g.shadowBlur = 16; g.strokeStyle = "rgba(98,230,230,.8)"; g.lineWidth = 1.25 * m.s;
+        for (const p of GYALL) { poly(p, m, 0, draw); g.stroke(); }
+        g.shadowBlur = 0; g.strokeStyle = "rgba(200,250,250,.45)"; g.lineWidth = 0.7 * m.s;
+        for (const p of NET) { poly(p, m, 0, draw); g.stroke(); }
+        g.shadowBlur = 14; g.strokeStyle = "#fff"; g.lineWidth = 1.5 * m.s;
+        NET.forEach((p, i) => { const h = (t * 0.75 + i * 0.37) % 1.12; if (draw >= 1) { poly(p, m, clamp(h - 0.12), clamp(h)); g.stroke(); } });
+        g.fillStyle = "#eaffff";
+        NODES.forEach(([x, y], i) => { g.globalAlpha = alpha * draw * (0.55 + 0.45 * Math.sin(t * 2.6 + i * 1.9)); g.beginPath(); g.arc(m.cx + (x - 100) * m.s, m.cy + (y - 76) * m.s, 2.5 * m.s, 0, 6.283); g.fill(); });
+        g.restore();
+      }
+
+      // ---- poignées de courbe pendant « Logos » ----
+      const HAND = [[70,20,60,8],[70,20,80,32],[70,20,80,8],[70,20,60,32],[40,20,40,8],[40,20,40,32],[100,20,100,8],[100,20,100,32]];
+      function drawHandles(t) {
+        const k = out(seg(t, 8.95, 0.3)) * (1 - io(seg(t, 9.6, 0.25))); if (k <= 0) return;
+        const X = (x) => LOGO.cx + (x - 70) * LOGO.s, Y = (y) => LOGO.cy + (y - 20) * LOGO.s;
+        g.save(); g.strokeStyle = "rgba(230,247,248,.75)"; g.fillStyle = "#e6f7f8"; g.lineWidth = 2.5; g.globalAlpha = clamp(k * 1.5);
+        for (const [ax, ay, hx, hy] of HAND) { const x = X(ax + (hx - ax) * k), y = Y(ay + (hy - ay) * k); g.beginPath(); g.moveTo(X(ax), Y(ay)); g.lineTo(x, y); g.stroke(); g.beginPath(); g.arc(x, y, 9, 0, 6.283); g.fill(); }
+        g.fillStyle = "#03080b"; g.lineWidth = 4; g.strokeStyle = "#fff";
+        for (const [x, y] of [[70,20],[40,20],[100,20]]) { g.fillRect(X(x) - 13, Y(y) - 13, 26, 26); g.strokeRect(X(x) - 13, Y(y) - 13, 26, 26); }
+        g.restore();
+      }
+
+      function trace(p, a, b) { g.beginPath(); for (let i = a; i <= b; i++) { const q = p[((i % N) + N) % N]; i === a ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); } }
+      function render(t) {
+        drawSky(t);
+        const p = pointsAt(t);
+        // la ligne découpe le contenu
+        let d = ""; for (let i = 0; i < N; i += 2) d += (i ? "L" : "M") + p[i][0].toFixed(1) + " " + p[i][1].toFixed(1);
+        lens.style.clipPath = `path("${d}Z")`;
+        g.clearRect(0, 0, W, H);
+        drawBrain(t, HOOK, 1, 1 - seg(t, 1.95, 0.18));
+        drawBrain(t, END, out(seg(t, 12.5, 0.7)), 1);
+        const isWave = seg(t, 7.25, 0.25) * (1 - seg(t, 8.5, 0.25));
+        g.lineCap = g.lineJoin = "round";
+        if (isWave > 0) for (const [k, a] of [[0.62, 0.4], [-0.45, 0.28], [1.3, 0.16]]) { trace(wave(t - 0.03, k), N / 4, (3 * N) / 4); g.globalAlpha = a * isWave; g.strokeStyle = "#62e6e6"; g.lineWidth = 3; g.stroke(); }
+        g.globalAlpha = 1;
+        const bold = out(seg(t, 9.55, 0.3)) * (1 - seg(t, 10.0, 0.3));
+        const flash = 1 - seg(t, 0.35, 0.9) * 1; const f = t < 0.35 ? 0 : flash;
+        g.shadowColor = "#62e6e6"; g.shadowBlur = 44 + 40 * f; g.strokeStyle = "rgba(98,230,230,.9)"; g.lineWidth = 9 + 26 * bold; trace(p, 0, N); g.stroke();
+        g.shadowBlur = 10; g.strokeStyle = "#dffefe"; g.lineWidth = 4 + 15 * bold; trace(p, 0, N); g.stroke();
+        // impulsion lumineuse qui parcourt la ligne
+        g.shadowBlur = 34; g.strokeStyle = "#ffffff"; g.lineWidth = 9 + 18 * bold;
+        const h = Math.floor(((t * 0.42) % 1) * N); trace(p, h, h + 70); g.stroke(); trace(p, h + N / 2, h + N / 2 + 70); g.stroke();
+        g.shadowBlur = 0; drawHandles(t);
+      }
+
+      // ---- timeline ----
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 15, duration: 15, ease: "none", onUpdate: () => render(clock.t) }, 0);
+
+      // accroche
+      tl.fromTo("#hookLit", { clipPath: "inset(-20% 100% -20% -10%)" }, { clipPath: "inset(-20% -10% -20% -10%)", duration: 0.6, ease: "power2.inOut" }, 0.2);
+      tl.to("#hookIn", { opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, 1.95);
+      tl.fromTo("#orbA", { opacity: 0.55 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.3);
+
+      // couleur du monde selon la démo
+      tl.to("#orbA", { opacity: 0, duration: 0.4 }, 2.1);
+      tl.to("#orbSauge", { opacity: 1, duration: 0.4 }, 2.1);
+      tl.to("#orbSauge", { opacity: 0, duration: 0.15 }, 3.45);
+      tl.to("#orbNova", { opacity: 1, duration: 0.15 }, 3.45);
+      tl.to("#orbNova", { opacity: 0, duration: 0.4 }, 7.0);
+      tl.to("#orbA", { opacity: 1, duration: 0.4 }, 7.0);
+
+      // titres : trois entrées différentes
+      const blurIn = (id, at) => tl.fromTo(id + " .ln", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, stagger: 0.12, ease: "power2.out" }, at);
+      const wipeIn = (id, at) => tl.fromTo(id + " .ln", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.38, stagger: 0.12, ease: "power3.out" }, at);
+      const riseIn = (id, at) => tl.fromTo(id + " .ln", { yPercent: 70, clipPath: "inset(0% 0% 100% 0%)" }, { yPercent: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, stagger: 0.1, ease: "expo.out" }, at);
+      const leave = (id, at) => tl.to(id, { opacity: 0, filter: "blur(10px)", duration: 0.17, ease: "power2.in" }, at);
+      blurIn("#iPromo", 2.2); leave("#iPromo", 4.5);
+      riseIn("#iReel", 4.75); leave("#iReel", 6.95);
+      wipeIn("#iVoix", 7.2); leave("#iVoix", 8.45);
+      blurIn("#iLogo", 8.7); leave("#iLogo", 9.95);
+      riseIn("#iSite", 10.2); leave("#iSite", 12.0);
+
+      // 16:9 -> 9:16 : la caméra recadre la même vidéo
+      tl.fromTo("#cam", { x: 0, y: 0, scale: 1, transformOrigin: "0 0" }, { x: -1089, y: -187, scale: 2.25, duration: 0.55, ease: "power3.inOut" }, 4.5);
+      tl.to("#cam", { opacity: 0, duration: 0.15, ease: "none" }, 7.3);
+      tl.to("#reelUi", { opacity: 1, duration: 0.25 }, 4.95);
+      tl.to("#reelUi", { opacity: 0, duration: 0.15 }, 7.0);
+      tl.fromTo("#sb1", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "none" }, 4.9);
+      tl.fromTo("#sb2", { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: "none" }, 5.5);
+      tl.fromTo("#sb3", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "none" }, 6.25);
+      tl.set("#lens", { backgroundColor: "rgba(4,26,32,0)" }, 7.45);
+
+      // palette
+      tl.fromTo("#swatches i", { scale: 0 }, { scale: 1, duration: 0.3, stagger: 0.15, ease: "back.out(1.6)" }, 8.92);
+      tl.to("#swatches i", { scale: 0, duration: 0.15, stagger: 0.02, ease: "power2.in" }, 9.96);
+
+      // vrai site, défilement
+      tl.to("#siteBox", { opacity: 1, duration: 0.2 }, 10.05);
+      tl.fromTo("#sitePage", { y: 0 }, { y: -840, duration: 0.55, ease: "power3.inOut" }, 10.75);
+      tl.to("#sitePage", { y: -2010, duration: 0.6, ease: "power3.inOut" }, 11.4);
+      tl.to("#siteBox", { opacity: 0, duration: 0.3, ease: "power2.in" }, 12.1);
+
+      // signature
+      tl.fromTo("#iWord", { clipPath: "inset(-10% 100% -10% 0%)" }, { clipPath: "inset(-10% 0% -10% 0%)", duration: 0.7, ease: "power2.inOut" }, 12.4);
+      tl.fromTo("#iTag", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 12.7);
+      tl.fromTo("#iUrl", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 12.72);
+      tl.fromTo("#ctaBtn", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 12.88);
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
