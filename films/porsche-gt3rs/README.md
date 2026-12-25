@@ -10,7 +10,7 @@ Film non officiel, sans lien avec Porsche AG. Images de synthèse, voix de synth
 |---|---|
 | Plans 3D (Blender 5.3 / Cycles, module `bpy`) | `road.py`, `dark.py` (ambiance heure bleue, massif, ville, jantes et freins), `sky.py`, `plate.py`, `shots.py`, `mountain.py`, `film.py`, `car.py`, `mats.py`, `dial.py` |
 | Montage, étalonnage et transitions | `edl.py`, `conform.py` |
-| Voix, moteur et mixage | `voix.py`, `engine.py`, `mix4.py`, `asr.py` |
+| Voix, moteur et mixage | `voix.py`, `engine.py`, `realeng.py` (moteur tiré d'un vrai passage de Porsche sur circuit), `mix5.py`, `asr.py` |
 | Titres, compteurs, logo et rendu final (HyperFrames) | `build.py`, `build3.py` |
 
 Les modèles 3D, décors, sons et images calculées ne sont pas dans le dépôt (plusieurs centaines de Mo).
@@ -32,4 +32,4 @@ Source : Porsche Newsroom, 911 GT3 RS (génération 991.2, 2018).
 
 - Voiture : « 2018 Porsche 911 GT3 RS Weissach » par GT500Kicks!, CC BY 4.0, https://sketchfab.com/3d-models/dbc39a3eb046493fbaedba80b06ba30d (matériaux et éclairage modifiés)
 - Décors et textures : Poly Haven, CC0
-- Sons Freesound : 62931, 62932, 62933, 62934 (rfhache) et 71736, 71738 (audible-edge), CC BY 3.0 ; 113215, 113216, 113217, 265992 (csmitty) et 350674 (Dominik_W), CC0
+- Sons Freesound : 62931, 62932, 62933, 62934 (rfhache, Porsche sur circuit) et 71736, 71738 (audible-edge), CC BY 3.0 ; 113215, 113217 (victormalloy), 90404 (mmplisskin), 350674 (Dominik_W), CC0. Sons modifiés (égalisation, vitesse, niveau).
