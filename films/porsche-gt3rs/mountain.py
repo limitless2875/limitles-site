@@ -39,6 +39,7 @@ def bush(seed,col):
         s=.05+.07*rnd(i*2.3+seed);u=Vector((rnd(i+.1)-.5,rnd(i+.2)-.5,rnd(i+.3)-.2)).normalized();w=u.cross(c).normalized() if u.cross(c).length>0 else Vector((1,0,0))
         b=len(V);V+=[c-w*s*.4,c+w*s*.4,c+w*s*.2+u*s*2.6,c-w*s*.2+u*s*2.6];Q.append((b,b+1,b+2,b+3))
     me=bpy.data.meshes.new('bush');me.from_pydata(V,[],Q);me.materials.append(col);return me
+NJ=58
 def mountain(kap,L=420,night=False,s0=0,s1=None):
     R=Road(kap,L);s1=s1 or L-1
     asp=tex(bpy.data.materials.new('asp'),'asphalt_02',4.0,.7,(.80,.80,.82) if not night else (.7,.7,.72));rock=tex(bpy.data.materials.new('rock'),'aerial_rocks_02',9,1.0,(1.0,.86,.68));gr=tex(bpy.data.materials.new('gr'),'aerial_ground_rock',6,.8,(1.0,.9,.74))
@@ -49,13 +50,13 @@ def mountain(kap,L=420,night=False,s0=0,s1=None):
     # shoulder + cliff (left)
     def cl(d):
         o=[(3.5,0,3.5),(4.2,-.06,4.2),(4.9,-.02,4.9)]
-        for j in range(26):
-            u=j/25;z=11*u**1.15*(1+.35*noise.noise((d*.021,9,1)));off=5.1+3.2*u+1.6*u*u
-            p=(d*.16,z*.24,3.3);b=fbm(p,5);ledge=.5*noise.noise((d*.05,z*.9,7))
+        for j in range(NJ):
+            u=j/(NJ-1);z=11*u**1.15*(1+.35*noise.noise((d*.021,9,1)));off=5.1+3.2*u+1.6*u*u
+            p=(d*.16,z*.24,3.3);b=fbm(p,7)+.16*(abs(noise.noise((d*1.1,z*1.4,4)))*2-1);ledge=.5*noise.noise((d*.05,z*.9,7))
             o.append((off+(1.5*b+ledge)*min(1,.25+u*3),z+.3*noise.noise((d*.4,z*.5,2))*min(1,u*3),5+z*1.05))
-        for j in range(1,7): o.append((o[2+26][0]+j*2.2,o[2+26][1]+j*.8+1.0*fbm((d*.08,j*.4,5),3),18+j*2.4))
+        for j in range(1,7): o.append((o[2+NJ][0]+j*2.2,o[2+NJ][1]+j*.8+1.0*fbm((d*.08,j*.4,5),3),18+j*2.4))
         return o
-    grid('cliff',R,cl,rock,s0,s1,.6)
+    grid('cliff',R,cl,rock,s0,s1,.30)
     # outer shoulder, rail, slope falling away (right)
     grid('out',R,lambda d:[(-3.5,0,3.5),(-4.6,-.05,4.6),(-5.6,-.25+.12*fbm((d*.4,1,1),3),5.6),(-7.5,-1.6+.5*fbm((d*.2,2,1),3),7.5),(-11,-5,12),(-18,-14,22)],gr,s0,s1,.8)
     met=F.mat('met',(.50,.51,.52),.38,.9);post=F.mat('post',(.35,.35,.35),.5,.8)

@@ -73,7 +73,7 @@ def clip(name,ev):
     enc.stdin.close();assert enc.wait()==0;return out
 
 def slate():   # end shot: every 3rd frame rendered, slow push filled in by optical flow
-    os.makedirs('frames/s11i',exist_ok=True);R=lambda k:cv2.imread(f'frames/s11/{96+3*k:04d}.png')
+    os.makedirs('frames/s11i',exist_ok=True);R=lambda k:cv2.imread(f'frames/s11k/{96+3*k:04d}.png')
     for k in range(48):
         a,b=R(k),R(min(k+1,47));ga,gb=[cv2.cvtColor(x,cv2.COLOR_BGR2GRAY) for x in(a,b)];fl=cv2.calcOpticalFlowFarneback(ga,gb,None,.5,4,41,3,7,1.5,0);fl=cv2.GaussianBlur(fl,(0,0),12);h,w=ga.shape;X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32))
         for j in range(3):
@@ -82,7 +82,7 @@ def cutout():  # the car alone, for the title behind it
     n,a,b,ev=next(x for x in CUT if x[0]=='a02');N_=b-a
     P=subprocess.Popen(['ffmpeg','-v','error','-y','-i','gt3rs/assets/video/a02.mp4','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r','24','-i','-','-filter_complex','[1]alphaextract[m];[0]format=yuv444p[p];[p][m]alphamerge,format=yuva420p','-c:v','libvpx-vp9','-b:v','0','-crf','16','-auto-alt-ref','0','-row-mt','1','-cpu-used','3','-r','24','gt3rs/assets/video/a02cut.webm'],stdin=subprocess.PIPE)
     for i in range(N_):
-        m=cv2.imread(f"frames/c01m/{ev.get('a',0)+i:04d}.png",0);m=cv2.resize(m,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)[...,None].repeat(3,2)
+        m=cv2.imread(f"frames/k03m/{ev.get('a',0)+i:04d}.png",0);m=cv2.resize(m,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)[...,None].repeat(3,2)
         if i<K+1: m=smear(m,MOVE['punch'][1],i/(K+1),(i+1)/(K+1))
         if i>=N_-K: j=i-(N_-K);m=smear(m,MOVE['whipR'][0],j/K,(j+1)/K)
         al=np.clip((m[...,0]-20)/215,0,1)*255;P.stdin.write(np.dstack([np.zeros((H,W,3),np.uint8),al.astype(np.uint8)]).tobytes())

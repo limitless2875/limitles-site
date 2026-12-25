@@ -88,17 +88,19 @@ for n,a,b,d in CUT[1:]:
 hit('impact-bass-1',6.4,-5);hit('impact-bass-2',T['a08'][0],-13);hit('impact-bass-2',43.2,-6);hit('impact-bass-1',72.0,-5);hit('impact-bass-2',74.4,-11);hit('impact-bass-1',40.0,-11)
 riser(6.4,-14,2.4);riser(43.2,-15,2.6);riser(68.8,-17,2.4);riser(27.2,-19,2)
 # ---- voice
-import evasm
-VT=[.35,6.6,9.75,11.4,13.75,15.45,17.0,17.9,19.05,20.95,22.9,25.35,27.4,28.4,29.95,33.2,34.85,36.5,37.45,38.8,40.75,42.5,46.55,48.7,49.75,51.15,52.75,54.35,56.1,57.25,59.0,62.7,64.4,65.65,72.5,74.35]
+import voix
 vo=np.zeros((N+SR*8,2));V=[]
-for i,t in enumerate(VT):
-    s=evasm.rd(f'ev2/fr-FR-RemyMultilingualNeural_{i:02d}.mp3');s=s*np.clip(.125/rms(s),.4,2.5);f_=int(.01*SR);s[:f_]*=np.linspace(0,1,f_);q=int(.05*SR);s[-q:]*=np.linspace(1,0,q);put(vo,np.stack([s,s],1),t);V.append((0,len(s)/SR,t))
+for s,t in voix.takes():
+    s=s*np.clip(.125/rms(s),.4,6);put(vo,np.stack([s,s],1),t);V.append((0,len(s)/SR,t))
 print('gaps',[round(V[i+1][2]-V[i][2]-V[i][1],2) for i in range(len(V)-1)])
 act=np.abs(vo).max(1);h=480;env=np.array([act[i*h:(i+1)*h].max() for i in range(len(act)//h)]);on=(env>.02).astype(float);on=np.array([on[max(0,i-22):i+12].max() for i in range(len(on))]);g=np.zeros(len(on));c=0
 for i,o in enumerate(on): c+=(o-c)*(.14 if o>c else .05);g[i]=c
 G=np.interp(np.arange(len(act)),np.arange(len(g))*h,g);dk=lambda d:(10**(-d*G/20))[:len(bed),None]
 def pad(x,n): return np.concatenate([x,np.zeros((n-len(x),2))]) if len(x)<n else x[:n]
-L=N;bed=bed[:L];car=car[:L];fx=fx[:L];vo=vo[:L]*1.6;G=G[:L];dk=lambda d:(10**(-d*G/20))[:,None]
+L=N;bed=bed[:L];car=car[:L];fx=fx[:L];vo=vo[:L];G=G[:L];dk=lambda d:(10**(-d*G/20))[:,None]
+vo=eq(vo,[(1,0),(900,0),(2200,3),(4200,3),(7000,1),(24000,0)]);vo=np.tanh(vo*2.35/.75)*.75
+carve=lambda x:x*(1-G[:,None])+eq(x,[(1,0),(220,0),(450,-4),(1200,-6),(3500,-6),(6000,-2),(9000,0),(24000,0)])*G[:,None]
+bed=carve(bed);car=carve(car);fx=carve(fx)
 bed=bed*dk(5);car=car*1.45*dk(7);fx=fx*.75*dk(4)
 def lufs(p):
     o=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr.split('Summary:')[-1];q=lambda k:float([l for l in o.splitlines() if l.strip().startswith(k)][0].split()[1]);return q('I:'),q('Peak:'),q('LRA:')

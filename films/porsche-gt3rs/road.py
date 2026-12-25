@@ -34,6 +34,7 @@ def rig():
     return R,B
 def catcher(size=160,z=0):
     bpy.ops.mesh.primitive_plane_add(size=size,location=(0,0,z));o=bpy.context.object;o.is_shadow_catcher=True;o.data.materials.append(F.mat('sc',(.18,.17,.16),.9));return o
+SPIN=[.50]
 def drive(R,B,n,path,slip=lambda t:0,steer=lambda t:0,roll=lambda t:0,pitch=lambda t:0,z=0,spinmax=1.7,bump=.006):
     """path(t in s)->(x,y). heading from the tangent, plus slip angle"""
     a=0;ax={k:bpy.data.objects['AX_'+k] for k in('FL','FR','RL','RR')};ph=None;h0=None
@@ -46,7 +47,7 @@ def drive(R,B,n,path,slip=lambda t:0,steer=lambda t:0,roll=lambda t:0,pitch=lamb
         h0=h
         R.location=(p.x,p.y,z);R.rotation_euler=(0,0,h+slip(t));B.location=(0,0,bump*noise.noise((t*9,3.1,0)))
         B.rotation_euler=(pitch(t)+.0015*noise.noise((t*7,1,5)),roll(t)+.002*noise.noise((t*6,4,2)),0)
-        a+=min(spinmax,d.length/.02/FPS/.34)
+        a+=min(SPIN[0],d.length/.02/FPS/.34)
         for k,e in ax.items(): e.rotation_euler=(a,0,steer(t) if k[0]=='F' else 0);e.keyframe_insert('rotation_euler',frame=f)
         for o in(R,B): o.keyframe_insert('location',frame=f);o.keyframe_insert('rotation_euler',frame=f)
     for o in[R,B,*ax.values()]: lin(o)
@@ -72,14 +73,14 @@ SH={}
 def shot(n,**kw):
     def d(fn): SH[fn.__name__]=(fn,n,kw);return fn
     return d
-exec(open('mountain.py').read());exec(open('shots.py').read())
+exec(open('mountain.py').read());exec(open('shots.py').read());exec(open('dark.py').read())
 def main(name,frames,W,spp,out=None):
     fn,n,kw=SH[name];cam=F.base();F.UPD.clear();fn(cam,n);sc=F.sc
     r=sc.render;r.engine='CYCLES';cy=sc.cycles;r.resolution_x=W;r.resolution_y=int(round(W*.41875/2)*2);r.resolution_percentage=100
     cy.samples=spp;cy.use_adaptive_sampling=False;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.denoising_input_passes='RGB_ALBEDO_NORMAL';cy.denoising_prefilter='FAST'
     cy.use_light_tree=False;cy.max_bounces=4;cy.diffuse_bounces=1;cy.glossy_bounces=2;cy.transmission_bounces=2;cy.transparent_max_bounces=10;cy.caustics_reflective=False;cy.caustics_refractive=False;cy.sample_clamp_indirect=4;cy.blur_glossy=.4
     sc.world.cycles.sampling_method='MANUAL';sc.world.cycles.sample_map_resolution=512
-    r.use_persistent_data=True;r.use_motion_blur=True;r.motion_blur_shutter=kw.get('shutter',.5);r.film_transparent=False
+    r.use_persistent_data=True;r.use_motion_blur=True;r.motion_blur_shutter=kw.get('shutter',.28);r.film_transparent=False
     r.image_settings.file_format='PNG';r.image_settings.compression=30
     sc.view_settings.view_transform='AgX';sc.view_settings.look=kw.get('look','AgX - Medium High Contrast');sc.view_settings.exposure=kw.get('ev',0)
     if os.environ.get('MATTE'):
