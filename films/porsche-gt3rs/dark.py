@@ -195,20 +195,20 @@ def k05(cam,n): # chase, rear plate
 @shot(48,ev=.9)
 def k06(cam,n): # rear light and plate, macro
     R,B,rd=stage(pw=600);p=attack(B,R,n,rd,150,32,0,2.2,.4,-.6);F.UPD.append(lambda x:tail(lerp(.35,1.25,ease(x*2.2))))
-    follow(cam,n,p,lambda t:(lerp(-1.25,-.55,ease(t/1.8)),-3.45,.78),lambda t:(lerp(-.35,-.05,t/2),-2.1,.62),lambda t:42,shake=.004,lag=0,fst=4)
+    follow(cam,n,p,lambda t:(lerp(-1.25,-.55,ease(t/1.8)),-3.45,.78),lambda t:(lerp(-.35,-.05,t/2),-2.1,.62),lambda t:42,shake=0.0018,lag=0,fst=4)
 @shot(66,ev=.9)
 def k07(cam,n): # trackside, long bend
     R,B,rd=stage(pw=350,led=120);fill(B,(5.2,-2.8,2.6),(0,-.5,.55),140,3.4,(1,.95,.90));p=attack(B,R,n,rd,150,27,1,.4,1,-.8);trackside(cam,n,rd,p,197,4.1,.65,lambda t:lerp(62,25,ease(t/1.7)))
 @shot(66,ev=.9)
 def k09(cam,n): # launch
     R,B,rd=stage((100,290,28),350,110,1.2,kap=lambda s:0);fill(B,(5.2,-2.8,2.6),(0,-.5,.55),110,3.4,(1,.95,.90));a=10.5;p=lambda t:rd.at(150+.5*a*max(0,t-.42)**2+.0008*t,-1.0)
-    drive(R,B,n,p,pitch=lambda t:-.028*ease((t-.38)/.25)*(1-.4*ease((t-1.4)/1)));q=rd.at(162,2.6);pan(cam,n,lambda t:(q[0],q[1],.70),aimcar(p,0,.62,.03),lambda t:lerp(44,25,ease(t/1.8)),shake=.004)
+    drive(R,B,n,p,pitch=lambda t:-.028*ease((t-.38)/.25)*(1-.4*ease((t-1.4)/1)));q=rd.at(162,2.6);pan(cam,n,lambda t:(q[0],q[1],.70),aimcar(p,0,.62,.03),lambda t:lerp(44,25,ease(t/1.8)),shake=0.0018)
 @shot(66,ev=.9)
 def k10(cam,n): # flat out
-    R,B,rd=stage((60,330,28),350,120,1.0,kap=lambda s:.004*math.sin(s*.02));fill(B,(5.2,-2.8,2.6),(0,-.5,.55),140,3.4,(1,.95,.90));p=attack(B,R,n,rd,95,58,0,.4,.3,-1);trackside(cam,n,rd,p,158,3.9,1.0,lambda t:lerp(66,25,ease(t/1.05)) if t<1.05 else lerp(25,70,ease((t-1.05)/1.4)),lag=.01,shake=.005)
+    R,B,rd=stage((60,330,28),350,120,1.0,kap=lambda s:.004*math.sin(s*.02));fill(B,(5.2,-2.8,2.6),(0,-.5,.55),140,3.4,(1,.95,.90));p=attack(B,R,n,rd,95,58,0,.4,.3,-1);trackside(cam,n,rd,p,158,3.9,1.0,lambda t:lerp(66,25,ease(t/1.05)) if t<1.05 else lerp(25,70,ease((t-1.05)/1.4)),lag=.01,shake=0.0023)
 @shot(48,ev=.9,shutter=.6)
 def k13(cam,n): # bumper view, headlights on the damp road
-    R,B,rd=stage(pw=5200);p=attack(B,R,n,rd,60,58,6,1,.8,-.4);follow(cam,n,p,lambda t:(0,2.55,.42),lambda t:(0,14,.85),lambda t:20,shake=.012,lag=0)
+    R,B,rd=stage(pw=5200);p=attack(B,R,n,rd,60,58,6,1,.8,-.4);follow(cam,n,p,lambda t:(0,2.55,.42),lambda t:(0,14,.85),lambda t:20,shake=0.0054,lag=0)
 @shot(84,ev=.9)
 def k02(cam,n): # low front, headlights
     R,B,rd=stage(pw=260,led=110);p=attack(B,R,n,rd,120,34,0,2.0,.8,-.6);fill(B,(3.5,-6,3.2),(0,-1.4,.6),60,2.5,(1,.95,.90))
@@ -219,49 +219,49 @@ def k14(cam,n): # from the cliff, braking into the bend
 @shot(60,ev=1.0)
 def k15(cam,n): # front wheel
     SPIN[0]=.15;R,B,rd=stage();p=attack(B,R,n,rd,135,32,0,.4,.8,-.6);fill(B,(3.4,-2.6,1.7),(.9,-1.2,.4),44,1.8,(.80,.90,1))
-    follow(cam,n,p,lambda t:(-1.80-.2*t,lerp(-.55,.15,t/2.5),.38),lambda t:(-.92,1.25,.42),lambda t:27,shake=.008,lag=0,fst=4)
+    follow(cam,n,p,lambda t:(-1.80-.2*t,lerp(-.55,.15,t/2.5),.38),lambda t:(-.92,1.25,.42),lambda t:27,shake=0.0036,lag=0,fst=4)
 @shot(60,ev=.95)
 def k16(cam,n): # drone
-    R,B,rd=stage(pw=3200);p=attack(B,R,n,rd,130,32,0,1.2,1.1,-.8);follow(cam,n,p,lambda t:(1.0,lerp(-8.5,-5.5,ease(t/2.5)),lerp(7,11,ease(t/2.5))),lambda t:(0,3.0,0),lambda t:28,shake=.004,lag=.22)
+    R,B,rd=stage(pw=3200);p=attack(B,R,n,rd,130,32,0,1.2,1.1,-.8);follow(cam,n,p,lambda t:(1.0,lerp(-8.5,-5.5,ease(t/2.5)),lerp(7,11,ease(t/2.5))),lambda t:(0,3.0,0),lambda t:28,shake=0.0018,lag=.22)
 @shot(84,ev=.9)
 def k17(cam,n): # the night falls during the shot
     R,B,rd=stage(pw=2600);p=attack(B,R,n,rd,120,34,0,2,.9,-.6);F.UPD.append(lambda x:(night_(lerp(1.0,.16,ease(x*1.5-.15))),))
-    follow(cam,n,p,lambda t:(lerp(2.4,-.6,ease(t/3.2)),-6.0,lerp(1.5,1.05,t/3.2)),lambda t:(0,2.0,.75),lambda t:27,shake=.006,lag=.14)
+    follow(cam,n,p,lambda t:(lerp(2.4,-.6,ease(t/3.2)),-6.0,lerp(1.5,1.05,t/3.2)),lambda t:(0,2.0,.75),lambda t:27,shake=0.0027,lag=.14)
 @shot(60,ev=1.0)
 def k18(cam,n): # night, coming at us
     R,B,rd=stage(pw=420,led=140,gain=.16);fill(B,(3.5,-6,3.2),(0,-1.4,.6),45,2.5,(1,.95,.90));p=attack(B,R,n,rd,140,34,0,2,.8,-.6)
-    follow(cam,n,p,lambda t:(1.6-2.6*ease(t/2.3),6.4-1.2*t/2.3,.52),lambda t:(0,.2,.62),lambda t:31,shake=.007,lag=.02)
+    follow(cam,n,p,lambda t:(1.6-2.6*ease(t/2.3),6.4-1.2*t/2.3,.52),lambda t:(0,.2,.62),lambda t:31,shake=0.0032,lag=.02)
 @shot(48,ev=1.0)
 def k19(cam,n): # night, glowing disc
     SPIN[0]=.09;R,B,rd=stage(pw=2600,tl=1.5,gain=.16);fill(B,(3.2,-2.6,2.0),(.9,-1.2,.5),52,1.6,(.7,.84,1));p=attack(B,R,n,rd,150,27,-4,.4,.8,-.6);F.UPD.append(lambda x:glow(lerp(.10,1.15,ease(x*1.4))))
-    follow(cam,n,p,lambda t:(-2.75,1.95-.3*t,.50),lambda t:(-.86,1.12,.42),lambda t:44,shake=.008,lag=0,fst=4)
+    follow(cam,n,p,lambda t:(-2.75,1.95-.3*t,.50),lambda t:(-.86,1.12,.42),lambda t:44,shake=0.0036,lag=0,fst=4)
 @shot(66,ev=.95)
 def k20(cam,n): # over the roof, looking back at the wing
-    R,B,rd=stage(pw=500);F.twill(.0036,3,6);fill(B,(-3.5,3.8,3.2),(0,2,1.1),95,3,(.72,.86,1));fill(B,(3,4.5,2.6),(0,2,1.1),55,2.5,(1,.95,.90));p=attack(B,R,n,rd,140,38,0,.8,.8,-.6);follow(cam,n,p,lambda t:(lerp(.95,.25,t/2.7),.15,1.74),lambda t:(0,-2.0,1.16),lambda t:27,shake=.007,lag=0,fst=5)
+    R,B,rd=stage(pw=500);F.twill(.0036,3,6);fill(B,(-3.5,3.8,3.2),(0,2,1.1),95,3,(.72,.86,1));fill(B,(3,4.5,2.6),(0,2,1.1),55,2.5,(1,.95,.90));p=attack(B,R,n,rd,140,38,0,.8,.8,-.6);follow(cam,n,p,lambda t:(lerp(.95,.25,t/2.7),.15,1.74),lambda t:(0,-2.0,1.16),lambda t:27,shake=0.0032,lag=0,fst=5)
 @shot(60,ev=.95)
 def k21(cam,n): # low rear side, wing above, flat out
     R,B,rd=stage(pw=700);p=attack(B,R,n,rd,130,46,0,.3,.5,-.8);fill(B,(4.5,2.5,1.8),(0,1.2,.7),45,2.5,(1,.95,.90))
-    follow(cam,n,p,lambda t:(lerp(-2.3,-2.0,t/2),lerp(-3.4,-2.5,ease(t/2.2)),.34),lambda t:(-.2,-1.0,.86),lambda t:25,shake=.008,lag=0,fst=5)
+    follow(cam,n,p,lambda t:(lerp(-2.3,-2.0,t/2),lerp(-3.4,-2.5,ease(t/2.2)),.34),lambda t:(-.2,-1.0,.86),lambda t:25,shake=0.0036,lag=0,fst=5)
 @shot(60,ev=.95)
 def k22(cam,n): # carbon bonnet
     R,B,rd=stage(pw=600);F.twill(.0045,3.2,7);p=attack(B,R,n,rd,130,34,0,.6,.6,-.6);fill(B,(-1.5,-3.5,2.6),(0,-1.5,.7),40,1.8,(1,.95,.90))
-    follow(cam,n,p,lambda t:(lerp(1.3,.5,t/2),3.1,1.45),lambda t:(0,1.1,.72),lambda t:30,shake=.005,lag=0,fst=5)
+    follow(cam,n,p,lambda t:(lerp(1.3,.5,t/2),3.1,1.45),lambda t:(0,1.1,.72),lambda t:30,shake=0.0023,lag=0,fst=5)
 @shot(60,ev=.95)
 def k23(cam,n): # over the carbon hood
-    R,B,rd=stage(pw=4200);F.twill(.0045,3.2,7);p=attack(B,R,n,rd,110,46,3,.3,.8,-.4);follow(cam,n,p,lambda t:(-.38,.05,1.50),lambda t:(.12,5,.62),lambda t:21,shake=.009,lag=0,fst=8)
+    R,B,rd=stage(pw=4200);F.twill(.0045,3.2,7);p=attack(B,R,n,rd,110,46,3,.3,.8,-.4);follow(cam,n,p,lambda t:(-.38,.05,1.50),lambda t:(.12,5,.62),lambda t:21,shake=0.0040,lag=0,fst=8)
 @shot(60,ev=.95)
 def k24(cam,n): # rear wing detail
-    R,B,rd=stage(pw=700);F.twill(.0036,3,6);p=attack(B,R,n,rd,150,34,0,1.6,.5,-.6);follow(cam,n,p,lambda t:(lerp(-1.7,-1.1,t/2.2),-3.2,1.42),lambda t:(lerp(-.3,.05,t/2.2),-1.9,1.12),lambda t:36,shake=.005,lag=0,fst=4)
+    R,B,rd=stage(pw=700);F.twill(.0036,3,6);p=attack(B,R,n,rd,150,34,0,1.6,.5,-.6);follow(cam,n,p,lambda t:(lerp(-1.7,-1.1,t/2.2),-3.2,1.42),lambda t:(lerp(-.3,.05,t/2.2),-1.9,1.12),lambda t:36,shake=0.0023,lag=0,fst=4)
 @shot(72,ev=.9)
 def k25(cam,n): # night, flat out towards the lens
-    R,B,rd=stage(pw=520,led=190,gain=.30,kap=lambda s:.0035*math.sin(s*.022));p=attack(B,R,n,rd,118,33,0,1.0,.8,-1);trackside(cam,n,rd,p,226,1.2,1.0,lambda t:lerp(135,70,ease(t/2.9)),shake=.003)
+    R,B,rd=stage(pw=520,led=190,gain=.30,kap=lambda s:.0035*math.sin(s*.022));p=attack(B,R,n,rd,118,33,0,1.0,.8,-1);trackside(cam,n,rd,p,226,1.2,1.0,lambda t:lerp(135,70,ease(t/2.9)),shake=0.0014)
 @shot(72,ev=.95)
 def k26(cam,n): # rolling shot from the sea side
     R,B,rd=stage(pw=400,led=100);p=attack(B,R,n,rd,140,40,0,.3,.6,.7);fill(B,(-4.5,-2,2.4),(0,-.4,.5),50,3,(.70,.84,1))
-    follow(cam,n,p,lambda t:(lerp(4.4,3.6,t/3),lerp(1.2,3.6,ease(t/2.9)),.60),lambda t:(0,.2,.64),lambda t:28,shake=.005,lag=.02)
+    follow(cam,n,p,lambda t:(lerp(4.4,3.6,t/3),lerp(1.2,3.6,ease(t/2.9)),.60),lambda t:(0,.2,.64),lambda t:28,shake=0.0023,lag=.02)
 @shot(150,ev=.9)
 def k27(cam,n): # quiet roll along the water
-    R,B,rd=stage((100,290,46),220,60,.7,kap=lambda s:0);fill(B,(5.2,-2.8,2.6),(0,-.5,.55),170,3.4,(1,.95,.90));p=lambda t:rd.at(150+5.2*t,-1.4);drive(R,B,n,p);q=rd.at(172,2.9);pan(cam,n,lambda t:(q[0],q[1],1.25),aimcar(p,.1,.75,0),lambda t:lerp(40,30,ease(t/4)),shake=.0015)
+    R,B,rd=stage((100,290,46),220,60,.7,kap=lambda s:0);fill(B,(5.2,-2.8,2.6),(0,-.5,.55),170,3.4,(1,.95,.90));p=lambda t:rd.at(150+5.2*t,-1.4);drive(R,B,n,p);q=rd.at(172,2.9);pan(cam,n,lambda t:(q[0],q[1],1.25),aimcar(p,.1,.75,0),lambda t:lerp(40,30,ease(t/4)),shake=0)
 @shot(240,ev=0)
 def s11k(cam,n):
     F.SH['s11'][0](cam,n);skin();plates(None,.05)

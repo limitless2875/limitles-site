@@ -6,7 +6,7 @@ DL=dict(DG,gain=1.2)
 E=[ # name, beat in, beat out, clip definition (blue-hour version)
 ('a01',0,10,dict(shot='k11',a=0,tout='whipL',grade=DG)),
 ('b1',10,16,dict(burst=[('k19',14),('k02',52),('k16',18),('k07',30),('k13',12),('k18',30),('k15',20),('k09',34),('k23',20),('k17',60),('k10',22),('k05',50)],tin='whipL',tout='push',grade=DG)),
-('a02',16,24,dict(shot='k03',a=0,tin='punch',flash=1,tout='whipR',grade=DG)),
+('a02',16,24,dict(shot='k03s',a=0,tin='punch',flash=1,tout='whipR',grade=DL)),
 ('a03',24,29,dict(shot='k01',a=0,tin='whipR',tout='whipL',grade=DG)),
 ('a04',29,34,dict(shot='k04',a=0,tin='whipL',tout='push',grade=DG)),
 ('a05',34,42,dict(shot='k05',a=0,tin='push',tout='push',grade=DG)),

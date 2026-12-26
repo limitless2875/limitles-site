@@ -79,10 +79,11 @@ def slate():   # end shot: every 3rd frame rendered, slow push filled in by opti
         for j in range(3):
             u=j/3;p=cv2.remap(a,X-fl[...,0]*u,Y-fl[...,1]*u,1,borderMode=2);q=cv2.remap(b,X+fl[...,0]*(1-u),Y+fl[...,1]*(1-u),1,borderMode=2);cv2.imwrite(f'frames/s11i/{3*k+j:04d}.png',(p*(1-u)+q*u).astype(np.uint8))
 def cutout():  # the car alone, for the title behind it
-    n,a,b,ev=next(x for x in CUT if x[0]=='a02');N_=b-a
+    SK=json.load(open('shk.json'));n,a,b,ev=next(x for x in CUT if x[0]=='a02');N_=b-a
     P=subprocess.Popen(['ffmpeg','-v','error','-y','-i','gt3rs/assets/video/a02.mp4','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r','24','-i','-','-filter_complex','[1]alphaextract[m];[0]format=yuv444p[p];[p][m]alphamerge,format=yuva420p','-c:v','libvpx-vp9','-b:v','0','-crf','16','-auto-alt-ref','0','-row-mt','1','-cpu-used','3','-r','24','gt3rs/assets/video/a02cut.webm'],stdin=subprocess.PIPE)
     for i in range(N_):
-        m=cv2.imread(f"frames/k03m/{ev.get('a',0)+i:04d}.png",0);m=cv2.resize(m,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)[...,None].repeat(3,2)
+        m=cv2.imread(f"frames/k03m/{ev.get('a',0)+i:04d}.png",0);ex,ez=SK[ev.get('a',0)+i];h_,w_=m.shape;kk=29/36*w_;m=cv2.warpAffine(m,np.float32([[1.004,0,-.002*w_-ez*kk],[0,1.004,-.002*h_-ex*kk]]),(w_,h_),flags=cv2.INTER_CUBIC)   # same counter-move as calm.py
+        m=cv2.resize(m,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)[...,None].repeat(3,2)
         if i<K+1: m=smear(m,MOVE['punch'][1],i/(K+1),(i+1)/(K+1))
         if i>=N_-K: j=i-(N_-K);m=smear(m,MOVE['whipR'][0],j/K,(j+1)/K)
         al=np.clip((m[...,0]-20)/215,0,1)*255;P.stdin.write(np.dstack([np.zeros((H,W,3),np.uint8),al.astype(np.uint8)]).tobytes())
