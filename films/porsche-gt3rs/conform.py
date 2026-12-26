@@ -56,6 +56,8 @@ def clip(name,ev):
         else:
             G=ev.get('grade',{});s=src(i);f=int(s+1e-6);u=s-f;im=load(ev['shot'],f)
             if u>.08 and ev.get('blend',True): im=im*(1-u)+load(ev['shot'],f+1)*u
+        if ev.get('floor'):                                   # lets the flat lower dashboard fall into the dark, edge tracked as (frame, height)
+            e=np.interp(i,*zip(*ev['floor']));Y=np.linspace(0,1,H,dtype=np.float32)[:,None,None];q=np.clip((Y-e+.075)/.075,0,1);im=im*(1-.93*q*q*(3-2*q))
         if ev.get('night'):                                   # sweep from this shot into its night twin
             sh2,i0,i1=ev['night'];
             if i>=i0:

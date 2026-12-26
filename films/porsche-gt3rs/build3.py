@@ -11,8 +11,8 @@ extra='''      .phrase { left: 120px; top: 942px; height: 138px; display: flex; 
       .stat.bar .n { line-height: 1; } .stat.bar .l { margin: 0; font-size: 44px; } .stat.bar .u { font-size: 48px; }
       .scrim { top: 560px; height: 382px; background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,0)); }
       #hero-title { height: 942px; }
-      #hero-title .big { left: 0; width: 1920px; text-align: center; top: 214px; font-size: 330px; color: #f4f6f8; text-shadow: 0 0 60px rgba(0,0,0,.35); }
-      #hero-title .small { left: 0; width: 1920px; text-align: center; top: 160px; font-size: 52px; font-weight: 680; color: #f4f6f8; }
+      #hero-title .big { left: 0; width: 1920px; text-align: center; top: 278px; font-size: 330px; color: #f4f6f8; text-shadow: 0 0 60px rgba(0,0,0,.35); }
+      #hero-title .small { left: 0; width: 1920px; text-align: center; top: 206px; font-size: 52px; font-weight: 680; color: #f4f6f8; }
       #v-cut { z-index: 3; }
       #bug { filter: drop-shadow(0 1px 6px rgba(0,0,0,.5)); bottom: 44px; }
 '''

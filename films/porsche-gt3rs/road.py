@@ -85,8 +85,11 @@ def main(name,frames,W,spp,out=None):
     sc.view_settings.view_transform='AgX';sc.view_settings.look=kw.get('look','AgX - Medium High Contrast');sc.view_settings.exposure=kw.get('ev',0)
     if os.environ.get('MATTE'):
         w=bpy.data.materials.new('W');t,o=mats.nt(w);e=t.nodes.new('ShaderNodeEmission');t.links.new(e.outputs[0],o.inputs[0])
+        def rig(ob):                                          # the car is whatever hangs from the RIG empty: hills, town and road must not hide the title
+            while ob.parent: ob=ob.parent
+            return ob.name.startswith('RIG')
         for ob in list(sc.objects):
-            if ob.type=='LIGHT' or ob.is_shadow_catcher: ob.hide_render=True
+            if ob.type=='LIGHT' or ob.is_shadow_catcher or (ob.type!='CAMERA' and not rig(ob)): ob.hide_render=True
             elif ob.type=='MESH':
                 for k in range(len(ob.data.materials)): ob.data.materials[k]=w
         sc.world.node_tree.nodes['Background'].inputs[1].default_value=0;cy.use_denoising=False;cy.max_bounces=0;sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=0;name+='m'
