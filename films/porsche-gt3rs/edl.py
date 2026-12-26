@@ -4,7 +4,7 @@ NG=dict(gain=1.35,bloom=.55,bloom_at=140,con=.10,sat=1.12)
 DG=dict(bloom=.55,bloom_at=165,con=.12,sat=1.06)
 DL=dict(DG,gain=1.2)
 E=[ # name, beat in, beat out, clip definition (blue-hour version)
-('a01',0,10,dict(shot='k11',a=0,tout='whipL',grade=DG)),
+('a01',0,10,dict(shot='k11',a=0,tout='whipL',grade=DL)),
 ('b1',10,16,dict(burst=[('k19',14),('k02',52),('k16',18),('k07',30),('k13',12),('k18',30),('k15',20),('k09',34),('k23',20),('k17',60),('k10',22),('k05',50)],tin='whipL',tout='push',grade=DG)),
 ('a02',16,24,dict(shot='k03s',a=0,tin='punch',flash=1,tout='whipR',grade=DL)),
 ('a03',24,29,dict(shot='k01',a=0,tin='whipR',tout='whipL',grade=DG)),
@@ -17,7 +17,7 @@ E=[ # name, beat in, beat out, clip definition (blue-hour version)
 ('a10',74,79,dict(shot='k10',a=0,tin='whipL',tout='push',grade=DL)),
 ('a11',79,83,dict(shot='k13',a=0,speed=.96,tin='push',tout='spin',grade=DG)),
 ('a12',83,88,dict(shot='k02',a=0,tin='spin',tout='whipR',grade=DG)),
-('a13',88,93,dict(shot='k14',a=0,tin='whipR',tout='whipD',grade=DL)),
+('a13',88,93,dict(shot='k14',a=0,tin='whipR',tout='whipD',grade=dict(DG,gain=1.4))),
 ('a14',93,96,dict(shot='k15',a=0,tin='whipD',tout='whipU',grade=DG)),
 ('a15',96,100,dict(shot='k16',a=0,tin='whipU',tout='push',grade=DG)),
 ('a16',100,108,dict(shot='k17',a=0,tin='push',tout='whipR',grade=DG)),
