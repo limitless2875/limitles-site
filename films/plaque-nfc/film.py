@@ -124,7 +124,7 @@ def S1():
             k = eo((f-t0)/10, 3); hit = math.exp(-max(0, f-t0)/4) if f >= t0 else 0
             o.location = ((i-2)*.88, 0, .41+.10*hit); o.rotation_quaternion = Euler((math.pi/2, 0, 0)).to_quaternion() @ Euler((0, .5*(1-back((f-t0)/12)) if f >= t0 else .5, 0)).to_quaternion(); s = 1+.16*hit; o.scale = (s, s, s)
             b = m.node_tree.nodes['Principled BSDF'].inputs; b['Emission Strength'].default_value = (.16*k+1.6*hit); b['Base Color'].default_value = (*v3((.02, .03, .035), (1, .52, .03), k), 1); l.energy = 9*k+45*hit
-        k = eio(seg(f, -8, 42)); z = eio(seg(f, 20, 47)); p = v3((-2.9, -2.0, .42), (.9, -3.4, .6), k); p = v3(p, (0, -12.2, 1.1), z); tg = v3((-1.65, 0, .45), (1.45, 0, .45), k); tg = v3(tg, (0, 0, .95), z)
+        k = eio(seg(f, -3, 44)); z = eio(seg(f, 20, 47)); p = v3((-2.9, -2.0, .42), (.9, -3.4, .6), k); p = v3(p, (0, -12.2, 1.1), z); tg = v3((-1.65, 0, .45), (1.45, 0, .45), k); tg = v3(tg, (0, 0, .95), z)
         look(cam, p, tg, lerp(-.10, 0, z)); cam.data.dof.focus_distance = (Vector(p)-Vector(v3((-2.0, 0, .5), (0, 0, .5), k))).length
         for o, b, d in mo: o.location = b+d*f
     return 45, an
